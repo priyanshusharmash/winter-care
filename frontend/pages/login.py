@@ -1,10 +1,6 @@
-
 import streamlit as st
-
-users = [
-    {"name": "Aanya", "key": "aanya"},
-    {"name": "Ankit", "key": "ankit"}
-]
+from components.User import User,UserType
+from constants import USERS
 
 st.title("Choose your identity")
 
@@ -18,29 +14,30 @@ def checkInContainers(user):
         vertical_alignment="center"
     ):
         st.subheader(
-            user["name"],
+            user.name,
             text_alignment="center"
         )
 
         st.caption(
-            f"Continue as {user['name']}",
+            f"Continue as {user.name}",
             text_alignment="center"
         )
 
         if st.button(
             "Select",
-            key=user["key"],
+            key=user,
             use_container_width=True,
             type="primary"
         ):
-            st.session_state.user = user["key"]
+            st.session_state.user = user
             st.session_state.authenticated = True
-
-            st.switch_page("pages/home.py")
+            if user.type == UserType.Guardian:
+                st.switch_page("pages/guardian_page.py")
+            else: st.switch_page('pages/care_recipient_page.py')
 
 
 with col1:
-    checkInContainers(users[0])
+    checkInContainers(USERS[0])
 
 with col2:
-    checkInContainers(users[1])
+    checkInContainers(USERS[1])

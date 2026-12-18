@@ -1,4 +1,3 @@
-
 import streamlit as st
 from constants import APPLICATION_NAME
 
@@ -17,10 +16,14 @@ login = st.Page(
     default=True
 )
 
-home = st.Page(
-    "pages/home.py",
+guardian_page = st.Page(
+    "pages/guardian_page.py",
     title="Home"
 )
-pg = st.navigation([login, home], position="hidden")
+care_recipient_page=st.Page(
+    'pages/care_recipient_page.py',
+    title="Home"
+)
+pg = st.navigation([login, guardian_page,care_recipient_page], position="hidden")
 
 pg.run()
