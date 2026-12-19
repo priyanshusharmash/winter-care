@@ -1,8 +1,15 @@
 import streamlit as st
-from constants import APPLICATION_NAME, SAMPLE_QUESTIONS
+from constants import APPLICATION_NAME
 from components.survey_page import surveyContainer
+from data.Repository import get_survey
+from data.Repository import get_temperature
 
+if not st.session_state.get("authenticated", False):
+    st.switch_page("pages/login.py")
+user = st.session_state.user
 
+if "temperature" not in st.session_state:
+    st.session_state.temperature = get_temperature()
 
 st.set_page_config(
     page_title=APPLICATION_NAME,
@@ -66,8 +73,7 @@ with left:
     st.metric(
         label="Today's Temperature",
         icon=":material/thermostat:",
-        value="20 °C",
-        delta="+2 °C",
+        value=f"{st.session_state.temperature} °C",
         border=True,
         width="stretch"
     )
@@ -139,8 +145,18 @@ with right:
                 icon=":material/info:"
                 )
 
+  
+    if "questions" not in st.session_state:
+        st.session_state.questions = None
+
     if st.session_state.survey_started:
 
-        st.space("small")
+        if st.session_state.questions is None:
+            try:
+                st.session_state.questions = get_survey()
 
-        surveyContainer(SAMPLE_QUESTIONS)
+            except Exception as e:
+                st.error(str(e))
+
+        if st.session_state.questions is not None:
+            surveyContainer(st.session_state.questions)

@@ -1,19 +1,31 @@
 import streamlit as st
 from collections.abc import Callable
 from components.Question import Question
-
+from data.Repository import submit_survey
 
 def nextQuestion():
     st.session_state.question_index += 1
 
+def submitSurvey():
+
+    for question in st.session_state.questions:
+        answer = st.session_state.survey_answers.get(question.id)
+        if answer is not None:
+            question.set_answer(answer)
+
+    try:
+        submit_survey(
+            st.session_state.questions,
+            st.session_state.temperature
+        )
+
+        st.session_state.survey_submitted = True
+
+    except Exception as e:
+        st.error(str(e))
 
 def previousQuestion():
     st.session_state.question_index -= 1
-
-
-def submitSurvey():
-    st.session_state.survey_submitted = True
-
 
 def questionCard(
     question: Question,
@@ -32,9 +44,10 @@ def questionCard(
             st.session_state.survey_answers.get(question.id)
         )
 
+    st.markdown(f"### {question.id}. {question.text}")
   
     answer = st.radio(
-        label=f"**{question.id}. {question.text}**",
+        label="Select your answer",
         options=question.options,
         index=None,
         key=widget_key,
@@ -88,12 +101,9 @@ def questionCard(
     return answer
 
 def surveyContainer(questions: list[Question]):
-
     if not questions:
         st.info("No questions available.")
         return None
-
-    
     if "question_index" not in st.session_state:
         st.session_state.question_index = 0
 
