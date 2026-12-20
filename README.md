@@ -174,7 +174,7 @@ http://localhost:8501
 Pull the published image:
 
 ```bash
-docker pull YOUR_USERNAME/winter-care:latest
+docker pull priyanshuyashsh/winter-care:latest
 ```
 
 Run the image:
@@ -183,7 +183,7 @@ Run the image:
 docker run -d \
   --name winter-care \
   -p 8501:8501 \
-  YOUR_USERNAME/winter-care:latest
+  priyanshuyashsh/winter-care:latest
 ```
 
 ---
@@ -203,7 +203,7 @@ docker run -d \
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/priyanshusharmash/winter-care.git
 cd winter-care
 ```
 
